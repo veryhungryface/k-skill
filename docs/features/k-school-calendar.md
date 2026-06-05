@@ -18,6 +18,31 @@
 - 인터넷 연결
 - 프록시 base URL (기본: `https://k-skill-proxy.nomadamas.org`)
 
+## 바로 테스트하기
+
+현재 `school-schedule` 라우트는 신규 라우트라 hosted proxy에 배포되기 전까지 로컬 프록시로 테스트한다.
+
+```bash
+git clone https://github.com/veryhungryface/k-skill.git
+cd k-skill
+git checkout feat/k-school-calendar
+bash k-school-calendar/scripts/test-local.sh
+```
+
+위 명령은 다음을 자동으로 확인한다.
+
+- `k-skill-proxy` 문법 검사
+- NEIS `school-search` / `school-schedule` 집중 테스트
+- skill layout 검증
+- `~/.agents/skills/k-school-calendar`, `~/.claude/skills/k-school-calendar` 로컬 설치
+
+실제 NEIS 데이터까지 조회하려면 나이스 Open API 키를 export한 뒤 실행한다.
+
+```bash
+export KEDU_INFO_KEY='발급받은_NEIS_인증키'
+bash k-school-calendar/scripts/test-local.sh 서울 서울미래초등학교 2026-04-01 2026-04-30
+```
+
 ## 기본 조회 흐름
 
 ### 1) 학교 검색
